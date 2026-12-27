@@ -1,0 +1,92 @@
+{
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "seconds": 12,
+  "selected": 1,
+  "accent": "#ad401b",
+  "audio": null,
+  "name": "Margin",
+  "mark": "M",
+  "timing": {
+    "keys": [
+      0.45,
+      0.53,
+      0.68,
+      0.83,
+      0.95,
+      1.1,
+      1.17,
+      1.28,
+      1.41,
+      1.52,
+      1.62,
+      1.81,
+      1.98,
+      2.1
+    ],
+    "send": 2.85,
+    "choice": 6.22,
+    "finish": 9.62
+  },
+  "languages": {
+    "ZH": {
+      "prompt": "帮我把今天的会议记录整理一下。",
+      "question": "明天开会，你最想先看到什么？",
+      "choices": [
+        "讨论过程",
+        "谁做什么",
+        "未决问题"
+      ],
+      "progress": "提取负责人和时间",
+      "heading": "明天的行动清单",
+      "result": [
+        [
+          "林遥",
+          "校对首页文案",
+          "09:30"
+        ],
+        [
+          "齐嘉",
+          "发出测试邀请",
+          "10:00"
+        ],
+        [
+          "温宁",
+          "整理首轮反馈",
+          "16:00"
+        ]
+      ],
+      "tagline": "明天谁做什么，一目了然。"
+    },
+    "EN": {
+      "prompt": "Tidy up my meeting notes.",
+      "question": "What do you need for tomorrow?",
+      "choices": [
+        "Discussion",
+        "Who does what",
+        "Open issues"
+      ],
+      "progress": "Extract owners and times",
+      "heading": "Tomorrow’s action list",
+      "result": [
+        [
+          "Zoe",
+          "Proofread homepage copy",
+          "09:30"
+        ],
+        [
+          "Jay",
+          "Invite testers",
+          "10:00"
+        ],
+        [
+          "Wen",
+          "Compile early feedback",
+          "16:00"
+        ]
+      ],
+      "tagline": "Every task has an owner."
+    }
+  }
+}

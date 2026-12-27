@@ -1,0 +1,11 @@
+{
+  "name": "dsh-design-and-film",
+  "version": "1.0.0",
+  "description": "DeepSeek Harness skills for frontend UI design and dialogue-driven product films. 前端设计实验室与产品宣传片。",
+  "license": "MIT",
+  "type": "module",
+  "files": ["cordis.patch.yml", "skills", "LICENSE"],
+  "keywords": ["deepseek-harness", "dsh-plugin", "agent-skills", "remotion", "frontend-design"],
+  "repository": {"type":"git","url":"git+https://github.com/Ray-7456/dsh-design-and-film.git"},
+  "dsh": {"bundle": {"patch": "./cordis.patch.yml"}}
+}

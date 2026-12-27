@@ -1,0 +1,18 @@
+{
+  "dependencies": {
+    "@remotion/cli": "^4.0.551",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.551",
+    "@remotion/bundler": "^4.0.551",
+    "@remotion/renderer": "^4.0.551"
+  },
+  "name": "agent-film-starter",
+  "private": true,
+  "scripts": {
+    "start": "remotion studio src/index.jsx",
+    "build": "node render.cjs film",
+    "check": "node render.cjs check"
+  }
+}
