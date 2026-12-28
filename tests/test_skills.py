@@ -18,7 +18,14 @@ class Skills(unittest.TestCase):
         rows = json.loads((UI / "data/resources.json").read_text(encoding="utf-8"))
         cats = invoke(UI / "scripts/find.py", "--categories")
         self.assertEqual(len(set(r["id"] for r in rows)), sum(cats.values()))
-        self.assertEqual((len(rows), len(cats)), (425, 13))
+        self.assertEqual((len(rows), len(cats)), (451, 13))
+
+    def test_new_scenarios(self):
+        for query, expected in [("聊天审批", "chatcn"), ("多步结账", "reactaria"),
+                                ("语音光球", "orbui"), ("品牌规范", "anthropic-brand-guidelines")]:
+            with self.subTest(query=query):
+                results = invoke(UI / "scripts/find.py", query)["results"]
+                self.assertIn(expected, [r["id"] for r in results])
 
     def test_filter(self):
         result = invoke(UI / "scripts/find.py", "中文 排版", "--category", "交互式教程", "--limit", "2")

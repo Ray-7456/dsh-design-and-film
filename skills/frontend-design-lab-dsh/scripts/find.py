@@ -8,6 +8,12 @@ import sys
 
 CATALOG = Path(__file__).resolve().parents[1] / "data" / "resources.json"
 RELATED = {
+    "多步结账": ("wizard", "多步流程"),
+    "多步表单": ("wizard", "向导式多步流程"),
+    "聊天审批": ("chat state coverage", "工具调用界面"),
+    "语音光球": ("voice orb",),
+    "品牌规范": ("brand guidelines",),
+    "界面验收": ("visual qa", "measured ui audit"),
     "移动端": ("手机", "mobile", "响应式"),
     "预约": ("日期", "时间选择", "表单", "calendar"),
     "聊天": ("对话", "chat", "消息"),
@@ -27,7 +33,8 @@ def search(items, query, stack="", category="", limit=4):
             continue
         title = item["name"].casefold()
         tags = [t.casefold() for t in item["tags"]]
-        text = " ".join([title, *tags, item["category"], item["why_good"]]).casefold()
+        concepts = " ".join(t.get("term_zh", "") for t in item.get("terms", []))
+        text = " ".join([title, *tags, item["category"], item["why_good"], concepts]).casefold()
         score = 0
         hit = []
         for word in sorted(terms):

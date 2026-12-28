@@ -1,6 +1,6 @@
 {
   "name": "dsh-design-and-film",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "DeepSeek Harness skills for frontend UI design and dialogue-driven product films. 前端设计实验室与产品宣传片。",
   "license": "MIT",
   "type": "module",

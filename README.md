@@ -9,7 +9,11 @@ Two community skills for DeepSeek Harness. Design a working interface, then turn
 | 前端设计实验室 · Frontend Design Lab | 产品宣传片 · Agent Launch Film |
 | :--- | :--- |
 | ![同一家蛋糕店的三种风格](docs/directions-ZH.png) | ![12 秒会议助手交互演示](docs/dsh-film.gif) |
-| [下载前端 Skill](https://github.com/Ray-7456/dsh-design-and-film/releases/download/v1.0.0/frontend-design-lab-dsh.zip) · [看选定的设计](docs/shop-ZH.png) | [下载视频 Skill](https://github.com/Ray-7456/dsh-design-and-film/releases/download/v1.0.0/agent-launch-film-dsh.zip) · [中文 MP4](https://github.com/Ray-7456/dsh-design-and-film/releases/download/v1.0.0/demo-ZH.mp4) · [English MP4](https://github.com/Ray-7456/dsh-design-and-film/releases/download/v1.0.0/demo-EN.mp4) |
+| [下载前端 Skill](https://github.com/Ray-7456/dsh-design-and-film/releases/download/v1.1.0/frontend-design-lab-dsh.zip) · [看选定的设计](docs/shop-ZH.png) | [下载视频 Skill](https://github.com/Ray-7456/dsh-design-and-film/releases/download/v1.0.0/agent-launch-film-dsh.zip) · [中文 MP4](https://github.com/Ray-7456/dsh-design-and-film/releases/download/v1.0.0/demo-ZH.mp4) · [English MP4](https://github.com/Ray-7456/dsh-design-and-film/releases/download/v1.0.0/demo-EN.mp4) |
+
+**v1.1.0** · 前端目录新增 26 条资源，支持检索多步结账、聊天审批、语音光球与品牌规范。视频技能沿用 v1.0.0。
+
+This release adds 26 frontend resources. The film skill is unchanged.
 
 ## 第一次用，试这两句话
 
@@ -17,7 +21,7 @@ Two community skills for DeepSeek Harness. Design a working interface, then turn
 
 > 用 frontend-design-lab-dsh 帮我做一家蛋糕店的手机预订页。先给三种风格，解释价格、取货时间和预订按钮怎么排。等我选好再写代码。
 
-选定后，可以追问「我选酒红色。顾客预约下午三点，回执要显示 15:00。请检查窄屏和提交失败后的状态」。[前端技能](skills/frontend-design-lab-dsh/SKILL.md)附有 13 类 425 条资源。上图取自原项目的概念演示，照片另行生成。
+选定后，可以追问「我选酒红色。顾客预约下午三点，回执要显示 15:00。请检查窄屏和提交失败后的状态」。[前端技能](skills/frontend-design-lab-dsh/SKILL.md)附有 13 类 451 条资源。上图取自原项目的概念演示，照片另行生成。
 
 **把一句话拍成 12 秒产品演示**
 
@@ -36,13 +40,13 @@ Two community skills for DeepSeek Harness. Design a working interface, then turn
 └── agent-launch-film-dsh/SKILL.md
 ```
 
-**方式二 · 一起安装**。从 [v1.0.0](https://github.com/Ray-7456/dsh-design-and-film/releases/tag/v1.0.0) 下载插件压缩包 `dsh-design-and-film-1.0.0.tgz`。在下载目录运行一条与实际使用环境对应的命令。也可在支持本地路径的插件管理器中选择解压后包含 package.json 和 cordis.patch.yml 的目录。
+**方式二 · 一起安装**。从 [v1.1.0](https://github.com/Ray-7456/dsh-design-and-film/releases/tag/v1.1.0) 下载插件压缩包 `dsh-design-and-film-1.1.0.tgz`。在下载目录运行一条与实际使用环境对应的命令。也可在支持本地路径的插件管理器中选择解压后包含 package.json 和 cordis.patch.yml 的目录。
 
 ```sh
 # Desktop
-dsh plugin --profile desktop add ./dsh-design-and-film-1.0.0.tgz
+dsh plugin --profile desktop add ./dsh-design-and-film-1.1.0.tgz
 # 或 Web
-dsh plugin --profile web add ./dsh-design-and-film-1.0.0.tgz
+dsh plugin --profile web add ./dsh-design-and-film-1.1.0.tgz
 ```
 
 两种安装方式任选其一。重新载入对应环境，新建会话，输入完整技能名试用。已有通用版可以保留，明确点名可避免选错。包通过 DSH 自带的文件系统提供器注册独立目录，无需编辑原来的模型配置。安装时不自动执行渲染或安装视频依赖。
@@ -87,6 +91,6 @@ The release includes two real renders of a scripted demo. Local DSH discovery an
 
 ## 来源与授权 · Credits
 
-基于 [Frontend Design Lab](https://github.com/Ray-7456/frontend-design-lab/tree/b28d8b58fae10a01fc7757185a13f69335686ec4) 和 [Agent Launch Film](https://github.com/Ray-7456/agent-launch-film/tree/3b4aad5af9f74b7750f7198459d53a1f988c2af8) 改编。感谢[资源作者和维护者](skills/frontend-design-lab-dsh/ACKNOWLEDGEMENTS.md)。[MIT](LICENSE) covers original contributions. See the [frontend](skills/frontend-design-lab-dsh/LICENSE) and [film](skills/agent-launch-film-dsh/LICENSE) notices. Third-party assets, [Remotion](https://www.remotion.dev/docs/license) and [Lucide](https://lucide.dev/license) retain their own terms.
+基于 [Frontend Design Lab](https://github.com/Ray-7456/frontend-design-lab/tree/f4cc37f6f0e60c5e9c18a963c781b9a29ff094d1) 和 [Agent Launch Film](https://github.com/Ray-7456/agent-launch-film/tree/3b4aad5af9f74b7750f7198459d53a1f988c2af8) 改编。感谢[资源作者和维护者](skills/frontend-design-lab-dsh/ACKNOWLEDGEMENTS.md)。[MIT](LICENSE) covers original contributions. See the [frontend](skills/frontend-design-lab-dsh/LICENSE) and [film](skills/agent-launch-film-dsh/LICENSE) notices. Third-party assets, [Remotion](https://www.remotion.dev/docs/license) and [Lucide](https://lucide.dev/license) retain their own terms.
 
 [DeepSeek Harness](https://deepseek.com/zh/harness/) · [DSH filesystem skill provider](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/skill/skill-filesystem) · [反馈 / Issues](https://github.com/Ray-7456/dsh-design-and-film/issues)
