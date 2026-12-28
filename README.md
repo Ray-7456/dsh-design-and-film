@@ -9,9 +9,21 @@ Two community skills for DeepSeek Harness. Design a working interface, then turn
 | 前端设计实验室 · Frontend Design Lab | 产品宣传片 · Agent Launch Film |
 | :--- | :--- |
 | ![同一家蛋糕店的三种风格](docs/directions-ZH.png) | ![12 秒会议助手交互演示](docs/dsh-film.gif) |
-| [下载前端 Skill](https://github.com/Ray-7456/dsh-design-and-film/releases/download/v1.2.0/frontend-design-lab-dsh.zip) · [看选定的设计](docs/shop-ZH.png) | [下载视频 Skill](https://github.com/Ray-7456/dsh-design-and-film/releases/download/v1.0.0/agent-launch-film-dsh.zip) · [中文 MP4](https://github.com/Ray-7456/dsh-design-and-film/releases/download/v1.0.0/demo-ZH.mp4) · [English MP4](https://github.com/Ray-7456/dsh-design-and-film/releases/download/v1.0.0/demo-EN.mp4) |
+| [下载前端 Skill](https://github.com/Ray-7456/dsh-design-and-film/releases/download/v1.3.0/frontend-design-lab-dsh.zip) · [看选定的设计](docs/shop-ZH.png) | [下载视频 Skill](https://github.com/Ray-7456/dsh-design-and-film/releases/download/v1.0.0/agent-launch-film-dsh.zip) · [中文 MP4](https://github.com/Ray-7456/dsh-design-and-film/releases/download/v1.0.0/demo-ZH.mp4) · [English MP4](https://github.com/Ray-7456/dsh-design-and-film/releases/download/v1.0.0/demo-EN.mp4) |
 
-**v1.2.0** · 451 条前端资源都能按 ID 查看交互说明，涵盖 54 条专门设计的示例，以及 397 条按 59 种机制归类的示例。试试「查 chatcn 的审批状态，给出拒绝和重试的验收步骤」。5 条同源链接的 CSS 示例按主题调整，标为 adapted。视频技能不变。
+**v1.3.0** · 进入前端技能目录后，可用下列命令按状态和参数生成验收步骤。
+
+选中「流式」，把每字间隔从 40 ms 改成 60 ms。输出里的 `selected` 记录本次选择，`task_prompt` 可直接交给编程助手，`checks` 列出应验证的画面变化、边界值、复位和减少动态效果模式。
+
+```sh
+python -X utf8 scripts/find.py --demo chatcn --set 聊天状态=流式 --set 流式速度=60ms
+```
+
+`--set` 支持唯一前缀，可重复指定不同字段。字段名含空格时给整个参数加引号。运行命令只生成要求，不会打开网页或代替视觉验收。
+
+**Try a different interaction.** Run the command above from the frontend skill folder. Use repeatable `--set` fields to choose a state and valid slider values. The result includes a ready-to-use design prompt and observable checks. The command does not run a browser.
+
+451 条前端资源都能按 ID 查看交互说明，涵盖 54 条专门设计的示例，以及 397 条按 59 种机制归类的示例。试试「查 chatcn 的审批状态，给出拒绝和重试的验收步骤」。5 条同源链接的 CSS 示例按主题调整，标为 adapted。视频技能不变。
 
 Use the offline search below, then inspect one interaction by ID for state choices, ranges and design prompts. The original HTML demo engine is separate. The film skill is unchanged.
 
@@ -40,13 +52,13 @@ Use the offline search below, then inspect one interaction by ID for state choic
 └── agent-launch-film-dsh/SKILL.md
 ```
 
-**方式二 · 一起安装**。从 [v1.2.0](https://github.com/Ray-7456/dsh-design-and-film/releases/tag/v1.2.0) 下载插件压缩包 `dsh-design-and-film-1.2.0.tgz`。在下载目录运行一条与实际使用环境对应的命令。也可在支持本地路径的插件管理器中选择解压后包含 package.json 和 cordis.patch.yml 的目录。
+**方式二 · 一起安装**。从 [v1.3.0](https://github.com/Ray-7456/dsh-design-and-film/releases/tag/v1.3.0) 下载插件压缩包 `dsh-design-and-film-1.3.0.tgz`。在下载目录运行一条与实际使用环境对应的命令。也可在支持本地路径的插件管理器中选择解压后包含 package.json 和 cordis.patch.yml 的目录。
 
 ```sh
 # Desktop
-dsh plugin --profile desktop add ./dsh-design-and-film-1.2.0.tgz
+dsh plugin --profile desktop add ./dsh-design-and-film-1.3.0.tgz
 # 或 Web
-dsh plugin --profile web add ./dsh-design-and-film-1.2.0.tgz
+dsh plugin --profile web add ./dsh-design-and-film-1.3.0.tgz
 ```
 
 两种安装方式任选其一。重新载入对应环境，新建会话，输入完整技能名试用。已有通用版可以保留，明确点名可避免选错。包通过 DSH 自带的文件系统提供器注册独立目录，无需编辑原来的模型配置。安装时不自动执行渲染或安装视频依赖。
@@ -92,6 +104,6 @@ The release includes two real renders of a scripted demo. Local DSH discovery an
 
 ## 来源与授权 · Credits
 
-基于 [Frontend Design Lab](https://github.com/Ray-7456/frontend-design-lab/tree/0b3579a9ea530bfdbdd14cf13ee2b80dda61bf8b) 和 [Agent Launch Film](https://github.com/Ray-7456/agent-launch-film/tree/3b4aad5af9f74b7750f7198459d53a1f988c2af8) 改编。感谢[资源作者和维护者](skills/frontend-design-lab-dsh/ACKNOWLEDGEMENTS.md)。[MIT](LICENSE) covers original contributions. See the [frontend](skills/frontend-design-lab-dsh/LICENSE) and [film](skills/agent-launch-film-dsh/LICENSE) notices. Third-party assets, [Remotion](https://www.remotion.dev/docs/license) and [Lucide](https://lucide.dev/license) retain their own terms.
+基于 [Frontend Design Lab](https://github.com/Ray-7456/frontend-design-lab/tree/2f07715016e351f76928510cd694abf2151e8b74) 和 [Agent Launch Film](https://github.com/Ray-7456/agent-launch-film/tree/3b4aad5af9f74b7750f7198459d53a1f988c2af8) 改编。感谢[资源作者和维护者](skills/frontend-design-lab-dsh/ACKNOWLEDGEMENTS.md)。[MIT](LICENSE) covers original contributions. See the [frontend](skills/frontend-design-lab-dsh/LICENSE) and [film](skills/agent-launch-film-dsh/LICENSE) notices. Third-party assets, [Remotion](https://www.remotion.dev/docs/license) and [Lucide](https://lucide.dev/license) retain their own terms.
 
 [DeepSeek Harness](https://deepseek.com/zh/harness/) · [DSH filesystem skill provider](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/skill/skill-filesystem) · [反馈 / Issues](https://github.com/Ray-7456/dsh-design-and-film/issues)
