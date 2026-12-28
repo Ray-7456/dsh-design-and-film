@@ -7,6 +7,7 @@ import re
 import sys
 
 CATALOG = Path(__file__).resolve().parents[1] / "data" / "resources.json"
+DEMOS = CATALOG.with_name("interactions.json")
 RELATED = {
     "多步结账": ("wizard", "多步流程"),
     "多步表单": ("wizard", "向导式多步流程"),
@@ -24,7 +25,7 @@ RELATED = {
 }
 
 
-def search(items, query, stack="", category="", limit=4):
+def search(items, query, stack="", category="", limit=4, demos=None):
     terms = set(re.findall(r"[\w+#.-]+", query.casefold()))
     stack = stack.strip().casefold()
     ranked = []
@@ -35,11 +36,22 @@ def search(items, query, stack="", category="", limit=4):
         tags = [t.casefold() for t in item["tags"]]
         concepts = " ".join(t.get("term_zh", "") for t in item.get("terms", []))
         text = " ".join([title, *tags, item["category"], item["why_good"], concepts]).casefold()
+        demo = (demos or {}).get(item["id"])
+        controls = ""
+        if demo:
+            choices = [v for values in demo["options"].values() for v in values]
+            controls = " ".join([demo["title"], *demo["options"], *choices, *demo["sliders"]]).casefold()
         score = 0
         hit = []
         for word in sorted(terms):
-            if word in text:
+            if word == item["id"].casefold() or word == title:
+                score += 20
+                hit.append(word)
+            elif word in text:
                 score += 6 if word in tags or word in title else 3
+                hit.append(word)
+            elif word in controls:
+                score += 2
                 hit.append(word)
             elif any(alt in text for alt in RELATED.get(word, ())):
                 score += 1
@@ -49,6 +61,8 @@ def search(items, query, stack="", category="", limit=4):
         explicit = bool(stack and re.search(r"(?<![a-z0-9])" + re.escape(stack) + r"(?![a-z0-9])", text))
         row = {k: item[k] for k in ("id", "name", "category", "url")}
         row.update(matches=hit, why=item["why_good"][:145], license=item.get("license") or "待核实")
+        if demo:
+            row["interaction"] = demo["title"]
         if stack:
             row["stack_mentioned"] = explicit
         ranked.append((score + 2 * explicit, row))
@@ -63,17 +77,28 @@ def main():
     parser.add_argument("--category", default="")
     parser.add_argument("--categories", action="store_true")
     parser.add_argument("--limit", type=int, choices=range(1, 9), default=4)
+    parser.add_argument("--demo", metavar="ID", help="Show options, sliders and a design prompt for one resource")
     args = parser.parse_args()
+    demos = json.loads(DEMOS.read_text(encoding="utf-8"))
     items = json.loads(CATALOG.read_text(encoding="utf-8"))
     cats = Counter(row["category"] for row in items)
-    if args.categories:
+    if args.demo is not None:
+        if args.categories or args.category or args.query or args.stack:
+            parser.error("Use --demo ID on its own.")
+        item = next((row for row in items if row["id"] == args.demo), None)
+        if not item or args.demo not in demos:
+            parser.error("Unknown resource ID. Search by keyword first.")
+        result = {k: item[k] for k in ("id", "name", "url", "license")}
+        result["license"] = item.get("license") or "待核实"
+        result.update(demos[args.demo])
+    elif args.categories:
         result = cats
     elif args.category and args.category not in cats:
         parser.error("Unknown category. Use --categories.")
     elif not args.category and not re.search(r"\w", args.query):
         parser.error("Provide keywords or --category.")
     else:
-        rows = search(items, args.query, args.stack, args.category, args.limit)
+        rows = search(items, args.query, args.stack, args.category, args.limit, demos)
         result = {"results": rows}
         if not rows:
             result["hint"] = "无匹配。用空格分隔短词，或以 --categories 查看分类。"
